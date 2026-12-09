@@ -35,23 +35,6 @@
             "renovate"
         ]
     },
-    "customManagers": [
-        {
-            "customType": "regex",
-            "description": "Update the hk version embedded in Pkl package imports",
-            "managerFilePatterns": [
-                "/(^|/)hk\\.pkl$/"
-            ],
-            "matchStrings": [
-                "package://github\\.com/jdx/hk/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/hk@\\d+\\.\\d+\\.\\d+#/"
-            ],
-            "depNameTemplate": "jdx/hk",
-            "datasourceTemplate": "github-releases",
-            "versioningTemplate": "semver",
-            "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
-            "autoReplaceStringTemplate": "package://github.com/jdx/hk/releases/download/v{{{newValue}}}/hk@{{{newValue}}}#/"
-        }
-    ],
     "packageRules": [
         {
             "description": "Require Dependency Dashboard approval before creating major-update PRs",
@@ -83,23 +66,7 @@
             ],
             "automerge": true,
             "automergeType": "pr",
-            "matchCurrentVersion": [
-                "!/^v?0\\./"
-            ]
-        },
-        {
-            "description": "Require approval for pre-1.0 GitHub Action updates",
-            "matchManagers": [
-                "github-actions"
-            ],
-            "matchDepTypes": [
-                "action"
-            ],
-            "matchCurrentVersion": [
-                "/^v?0\\./"
-            ],
-            "dependencyDashboardApproval": true,
-            "automerge": false
+            "matchCurrentVersion": "!/^v?0\\./"
         },
         {
             "description": "Require approval for minor GitHub Action updates",
@@ -150,24 +117,6 @@
                 "major"
             ],
             "dependencyDashboardApproval": true
-        },
-        {
-            "description": "Keep all hk Pkl package imports on the same release",
-            "matchManagers": [
-                "custom.regex"
-            ],
-            "matchPackageNames": [
-                "jdx/hk"
-            ],
-            "groupName": "hk"
-        },
-        {
-            "description": "Automerge scheduled lock-file maintenance after required checks pass",
-            "matchUpdateTypes": [
-                "lockFileMaintenance"
-            ],
-            "automerge": true,
-            "automergeType": "pr"
         }
     ]
 }

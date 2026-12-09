@@ -32,7 +32,7 @@
         "build": "hugo --gc --minify && pnpm run pagefind",
         "preview": "hugo server --minify",
         "clean": "rm -rf public resources .hugo_build.lock",
-        "pagefind": "pagefind --site public --serve",
+        "pagefind": "pagefind --site public",
         "analyze": "hugo --templateMetrics --templateMetricsHints",
         "format": "prettier --write .",
         "lint": "prettier --check ."
