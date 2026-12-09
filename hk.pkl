@@ -8,7 +8,8 @@ import "hk:/Builtins.pkl"
 // - pre-commit: fast, staged-file checks and safe auto-fixes.
 // - commit-msg: Conventional Commit validation only.
 // - pre-push: repeat changed-file checks, then validate the complete site.
-// - check/fix: convenient manual equivalents for CI and local maintenance.
+// - check/fix: convenient manual equivalents for CI and local maintenance
+//   (`mise run check` / `mise run fix`).
 
 // Help hk choose the correct comparison base for diagnostics and suggestions.
 default_branch = "main"
@@ -51,9 +52,9 @@ local repository_checks = new Mapping<String, Step> {
 
   ["check-symlinks"] = Builtins.check_symlinks
 
-  // Check the executables are runnable and executable
+  // Check that executables are runnable and that shebang scripts are executable.
   ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
-  ["check-shebang-scripts-are-executable"] = Builtins.check-shebang-scripts-are-executable
+  ["check-shebang-scripts-are-executable"] = Builtins.check_shebang_scripts_are_executable
 
   // Fast first-line defense; Gitleaks performs the broader secret scan below.
   ["detect-private-key"] = (Builtins.detect_private_key) {
@@ -77,8 +78,6 @@ local repository_checks = new Mapping<String, Step> {
   ["destroyed-symlinks"] = Builtins.destroyed_symlinks
 
   ["fix-smartquotes"] = Builtins.fix_smartquotes
-
-
 }
 
 // Gitleaks' official pre-commit mode scans the staged snapshot, not unrelated
@@ -173,7 +172,7 @@ local content_checks = new Mapping<String, Step> {
       )
 
     // Imported publication metadata should remain verbatim. Put recurring names,
-    // biomedical terms, and abbreviations in the project's codespell dictionary.
+    // biomedical terms, and abbreviations in the project's cspell dictionary.
     exclude = List("content/publication/**")
 
     check = new Command {
@@ -208,6 +207,7 @@ local content_checks = new Mapping<String, Step> {
 // -----------------------------------------------------------------------------
 
 local workflow_checks = new Mapping<String, Step> {
+  // jactionlint: maintained fork of actionlint (pinned in mise.toml).
   ["jactionlint"] = Builtins.jactionlint
 }
 
