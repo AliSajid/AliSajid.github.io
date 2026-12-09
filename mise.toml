@@ -59,6 +59,9 @@ hk = "2.16.0"
 "pipx:reuse" = "6.3.0"
 "pipx:texthooks" = "1.0.0"
 "npm:prettier" = "3.10.2"
+uv = "latest"
+jq = "1.8.2"
+markdownlint-cli2 = "0.24.2"
 
 # ─── Tasks: setup ─────────────────────────────────────────────────────────────
 [tasks.deps]
