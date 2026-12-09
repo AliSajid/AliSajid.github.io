@@ -2,11 +2,13 @@
 #
 #   pull_request       build only: proves the PR still builds, deploys nothing
 #   push to main       build + deploy
-#   workflow_dispatch  build + deploy (publish-drafts.yaml triggers this after
-#                      it publishes a scheduled post)
+#   schedule           nightly build + deploy. Hugo hides pages whose `date` is
+#                      in the future, so a post written with `draft: false` and
+#                      a future date goes live on the first nightly run after
+#                      that date. No commits or flags to flip.
+#   workflow_dispatch  manual build + deploy
 #
-# This workflow is read-only on purpose. Anything that writes to the repo
-# lives in publish-drafts.yaml, so the build never holds a write token.
+# This workflow is read-only on purpose: it never writes to the repo.
 name: Deploy to GitHub Pages
 
 on:
@@ -16,6 +18,10 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    # 05:00 UTC is just after midnight US Eastern (00:00 EST / 01:00 EDT).
+    # Adjust to land shortly after midnight in the site's `timeZone`.
+    - cron: "0 5 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -37,7 +43,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           disable-sudo: true
-          egress-policy: audit
+          egress-policy: block
           # Switch to `audit` temporarily when adding tools, then copy the
           # endpoints from the run summary back here.
           allowed-endpoints: >
