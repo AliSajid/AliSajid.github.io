@@ -32,11 +32,18 @@ self-hosted-runner:
 # Configuration variables in array of strings defined in your repository or
 # organization. `null` means disabling configuration variables check.
 # Empty array means no configuration variable is allowed.
-config-variables: null
+config-variables:
+  - ACTION_RUNNER_DEBUG
+  - ACTION_STEP_DEBUG
+  - GIT_AUTHOR_EMAIL
+  - GIT_AUTHOR_NAME
 
 # Secrets in array of strings defined in your repository or organization.
 # `null` means disabling secrets check. Empty array means no secret is allowed.
-config-secrets: null
+config-secrets:
+  - GPG_KEY_PASSPHRASE
+  - GPG_PRIVATE_KEY
+  - GPG_SUBKEY_FINGERPRINT
 
 # Configuration for file paths. The keys are glob patterns to match to file
 # paths relative to the repository root. The values are the configurations for
