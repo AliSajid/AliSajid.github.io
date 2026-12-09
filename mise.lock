@@ -167,27 +167,31 @@ signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [[tools.hugo-extended]]
-version = "v0.159.2"
+version = "0.159.2"
 backend = "aqua:gohugoio/hugo/hugo-extended"
-specifiers = ["v0.159.2"]
+specifiers = ["0.159.2"]
 
 [tools.hugo-extended."platforms.linux-arm64"]
 checksum = "sha256:869f1a49172da7666c2d1053ef7497fd1758461e26af5596ba7d0ec680e1226a"
+checksum_source = "mise-versions"
 url = "https://github.com/gohugoio/hugo/releases/download/v0.159.2/hugo_extended_0.159.2_linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/386287206"
 
 [tools.hugo-extended."platforms.linux-arm64-musl"]
 checksum = "sha256:869f1a49172da7666c2d1053ef7497fd1758461e26af5596ba7d0ec680e1226a"
+checksum_source = "mise-versions"
 url = "https://github.com/gohugoio/hugo/releases/download/v0.159.2/hugo_extended_0.159.2_linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/386287206"
 
 [tools.hugo-extended."platforms.linux-x64"]
 checksum = "sha256:b6441fdcaed32a8648d374a4acc01f8826fb8340266fcac836acfba66c1e527f"
+checksum_source = "mise-versions"
 url = "https://github.com/gohugoio/hugo/releases/download/v0.159.2/hugo_extended_0.159.2_linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/386287165"
 
 [tools.hugo-extended."platforms.linux-x64-musl"]
 checksum = "sha256:b6441fdcaed32a8648d374a4acc01f8826fb8340266fcac836acfba66c1e527f"
+checksum_source = "mise-versions"
 url = "https://github.com/gohugoio/hugo/releases/download/v0.159.2/hugo_extended_0.159.2_linux-amd64.tar.gz"
 url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/386287165"
 
@@ -198,11 +202,13 @@ url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/386287218"
 
 [tools.hugo-extended."platforms.macos-x64"]
 checksum = "sha256:29cf19a62dbf20cbddd2fb5bb68aa86375659a156a24d850a9cd239042983c06"
+checksum_source = "mise-versions"
 url = "https://github.com/gohugoio/hugo/releases/download/v0.159.2/hugo_extended_0.159.2_darwin-universal.pkg"
 url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/386287218"
 
 [tools.hugo-extended."platforms.windows-x64"]
 checksum = "sha256:ee7bbf631821f9c60ebb0cc9bffb59afa3dfd1827b34427b7511d1b0248be33b"
+checksum_source = "mise-versions"
 url = "https://github.com/gohugoio/hugo/releases/download/v0.159.2/hugo_extended_0.159.2_windows-amd64.zip"
 url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/386287237"
 

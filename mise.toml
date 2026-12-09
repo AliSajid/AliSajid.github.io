@@ -1,31 +1,108 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+#
+# Toolchain + task runner for Ali Imami's academic site
+# (HugoBlox on Hugo, deployed to GitHub Pages at https://www.aliimami.com).
+#
+#   mise install        install every pinned tool below
+#   mise tasks          list tasks
+#   mise run dev        local dev server
+#   mise run package    what CI runs: clean build + search index
+#
+# Versions are pinned on purpose; Renovate bumps them.
+
+# ─── Tools ────────────────────────────────────────────────────────────────────
 [tools]
+# Build: everything needed to produce the site.
+#   hugo-extended  the extended edition is required for Sass/Tailwind processing
+#   go             Hugo Modules (HugoBlox) are fetched with the go toolchain
+#   pnpm           keep in sync with "packageManager" in package.json
+#   pagefind       static search index, see the `index` task
+hugo-extended = "0.159.2"
+go = "1.27.5"
+node = "26.15.0"
+pnpm = "12.28.0"
+"npm:pagefind" = "1.6.0"
+
+# Authoring: not used by the build.
+#   hugoblox  HugoBlox CLI (scaffolding, upgrades)
 "npm:hugoblox" = "0.12.8"
+
+# Quality: linters and checkers, wired together by hk (see hk.pkl).
+#   cspell       spelling in code and content
+#   jactionlint  GitHub Actions workflows (maintained fork of actionlint)
+#   lychee       link checker
+#   shellcheck   shell scripts
+#   taplo        TOML formatting/linting
+#   vale         prose style
+#   yamllint     YAML
+cspell = "10.7.0"
+jactionlint = "2.7.1"
+lychee = "0.24.2"
+shellcheck = "0.12.0"
+taplo = "0.10.0"
+vale = "3.30.0"
+yamllint = "1.38.0"
+
+# Repo hygiene: commits, licensing, secrets, dependency updates.
+#   cocogitto   conventional commits + changelog
+#   gitleaks    secret scanning
+#   hk          git hook / lint runner
+#   renovate    local renovate-config validation
+#   reuse       REUSE/SPDX license compliance
+#   texthooks   unicode/whitespace hooks
+cocogitto = "7.0.0"
+gitleaks = "8.30.1"
+hk = "2.16.0"
 "npm:renovate" = { version = "45.22.0", trust_policy_excludes = [
     "@yarnpkg/libzip@3.2.2",
 ] }
 "pipx:reuse" = "6.3.0"
 "pipx:texthooks" = "1.0.0"
-cocogitto = "7.0.0"
-cspell = "10.7.0"
-gitleaks = "8.30.1"
-go = "1.27.5"
-hk = "2.16.0"
-hugo-extended = "v0.159.2"
-lychee = "0.24.2"
-node = "26.15.0"
-pnpm = "12.28.0"
-shellcheck = "0.12.0"
-taplo = "0.10.0"
-vale = "3.30.0"
-yamllint = "1.38.0"
-jactionlint = "2.7.1"
-"npm:pagefind" = "1.6.0"
 
+# ─── Tasks: setup ─────────────────────────────────────────────────────────────
+[tasks.deps]
+description = "Install JS dependencies (Tailwind, Preact, Prettier) from the lockfile"
+run = "pnpm install --frozen-lockfile"
 
+# ─── Tasks: develop ───────────────────────────────────────────────────────────
 [tasks.dev]
-description = "Run the hugo development server"
-run = "hugo server --buildDrafts --buildFuture --cleanDestinationDir --printMemoryUsage --renderStaticToDisk --templateMetrics --enableGitInfo --disableFastRender"
+description = "Live-reloading dev server, including drafts and future-dated posts"
+run = "hugo server --buildDrafts --buildFuture"
+
+[tasks.preview]
+description = "Serve the site the way production builds it (minified, no drafts)"
+run = "hugo server --environment production --minify"
+
+[tasks.profile]
+description = "Build to a temp dir and print Hugo memory and template timings (for slow builds)"
+run = "hugo --destination /tmp/hugo-profile --printMemoryUsage --templateMetrics --templateMetricsHints"
+
+# ─── Tasks: build (each does one thing; `package` composes them) ──────────────
+[tasks.clean]
+description = "Delete generated output: public/, resources/ and the Hugo build lock"
+run = "rm -rf public resources .hugo_build.lock"
 
 [tasks.build]
-description = "Build the production website"
+description = "Production Hugo build into public/ (minified, git-based last-modified dates)"
 run = "hugo --minify --gc --enableGitInfo"
+
+[tasks.index]
+description = "Build the Pagefind search index inside public/ (run after `build`)"
+run = "pagefind --site public"
+
+[tasks.package]
+description = "Full production artifact, as CI builds it: clean, build, then index"
+run = [{ task = "clean" }, { task = "build" }, { task = "index" }]
+
+# ─── Tasks: quality (the `check` and `fix` hooks defined in hk.pkl) ───────────
+[tasks.check]
+description = "Run every linter/checker over the whole repo (via hk)"
+run = "hk check --all"
+
+[tasks.fix]
+description = "Apply auto-fixes from the linters over the whole repo (via hk)"
+run = "hk fix --all"
+
+[tasks.links]
+description = "Check links in the built site with lychee (run after `build`; hits the network)"
+run = 'lychee --no-progress --root-dir "$PWD/public" "public/**/*.html"'
