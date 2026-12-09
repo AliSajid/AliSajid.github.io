@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v1.51.0/hk@1.51.0#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v1.51.0/hk@1.51.0#/Builtins.pkl"
+import "hk:/Builtins.pkl"
 
 // Quality gates for a HugoBlox Academic CV / personal showcase site.
 //
@@ -50,7 +50,10 @@ local repository_checks = new Mapping<String, Step> {
   }
 
   ["check-symlinks"] = Builtins.check_symlinks
+
+  // Check the executables are runnable and executable
   ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
+  ["check-shebang-scripts-are-executable"] = Builtins.check-shebang-scripts-are-executable
 
   // Fast first-line defense; Gitleaks performs the broader secret scan below.
   ["detect-private-key"] = (Builtins.detect_private_key) {
@@ -67,11 +70,15 @@ local repository_checks = new Mapping<String, Step> {
 
   ["trailing-whitespace"] = (Builtins.trailing_whitespace) {
     types = List("text")
-
-    // Markdown can intentionally use two trailing spaces for a hard line break.
-    // Let markdownlint's MD009 policy handle Markdown instead.
-    exclude = List("**/*.md", "**/*.markdown")
   }
+
+  ["check-byte-order-marker"] = Builtins.check_byte_order_marker
+
+  ["destroyed-symlinks"] = Builtins.destroyed_symlinks
+
+  ["fix-smartquotes"] = Builtins.fix_smartquotes
+
+
 }
 
 // Gitleaks' official pre-commit mode scans the staged snapshot, not unrelated
@@ -201,7 +208,7 @@ local content_checks = new Mapping<String, Step> {
 // -----------------------------------------------------------------------------
 
 local workflow_checks = new Mapping<String, Step> {
-  ["actionlint"] = Builtins.actionlint
+  ["jactionlint"] = Builtins.jactionlint
 
   // Deliberately check-only: security auto-fixes deserve review rather than being
   // silently staged as part of an unrelated content commit.
