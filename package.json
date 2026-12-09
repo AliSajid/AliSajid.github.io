@@ -27,36 +27,24 @@
         "url": "https://www.aliimami.com"
     },
     "license": "MIT",
-    "scripts": {
-        "dev": "hugo server --disableFastRender --buildDrafts --buildFuture",
-        "build": "hugo --gc --minify && pnpm run pagefind",
-        "preview": "hugo server --minify",
-        "clean": "rm -rf public resources .hugo_build.lock",
-        "pagefind": "pagefind --site public",
-        "analyze": "hugo --templateMetrics --templateMetricsHints",
-        "format": "prettier --write .",
-        "lint": "prettier --check ."
-    },
+    "scripts": {},
     "dependencies": {
         "@tailwindcss/cli": "^4.3.3",
         "@tailwindcss/typography": "^0.5.20",
         "preact": "^10.29.7",
         "tailwindcss": "^4.3.3"
     },
-    "devDependencies": {
-        "prettier": "^3.9.5"
-    },
+    "devDependencies": {},
     "engines": {
-        "node": ">=24",
-        "pnpm": ">=11"
+        "node": ">=26",
+        "pnpm": ">=12"
     },
     "config": {
         "hugoVersion": ">=0.159.2",
         "environment": "development"
     },
     "browserslist": [
-        "defaults",
-        "not IE 11",
-        "maintained node versions"
+        "> 0.1%",
+        "defaults"
     ]
 }
