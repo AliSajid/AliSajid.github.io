@@ -347,6 +347,12 @@ specifiers = ["1.6.0"]
 [tools."npm:pagefind".provenance]
 repository = "github.com/Pagefind/pagefind"
 
+[[tools."npm:prettier"]]
+version = "3.10.2"
+aube = { path = ".mise/locks/npm-prettier/3.10.2", digest = "sha256:209c0e8400414cc9892572f8300eacebc8f0fb37c406e8e664dc523dc6c240b4" }
+backend = "npm:prettier"
+specifiers = ["3.10.2"]
+
 [[tools."npm:renovate"]]
 version = "45.22.0"
 aube = { path = ".mise/locks/npm-renovate/45.22.0~aa673d8d", digest = "sha256:c254b0ad48fc4988bc24cfd9a4f89cc963c30fe99773136fa2dc526ee30413a8" }
