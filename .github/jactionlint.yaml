@@ -6,6 +6,8 @@
 # this. See https://jactionlint.jdx.dev/rules for all rule IDs.
 profile: default
 
+baseline: auto
+
 # Turn on the checks which query the GitHub API (impostor commits, known
 # vulnerable actions, archived repositories, ...). Same as the --online flag.
 # See https://jactionlint.jdx.dev/usage#online-checks
