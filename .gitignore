@@ -88,3 +88,6 @@ styles/*
 # Optional: local build overrides
 # =========================================
 .local/
+
+
+ltex*
