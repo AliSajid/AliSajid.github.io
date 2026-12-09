@@ -96,7 +96,12 @@ run = "pagefind --site public"
 
 [tasks.package]
 description = "Full production artifact, as CI builds it: clean, build, then index"
-run = [{ task = "clean" }, { task = "build" }, { task = "index" }]
+run = [
+    { task = "deps" },
+    { task = "clean" },
+    { task = "build" },
+    { task = "index" },
+]
 
 # ─── Tasks: quality (the `check` and `fix` hooks defined in hk.pkl) ───────────
 [tasks.check]
