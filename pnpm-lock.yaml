@@ -197,10 +197,6 @@ importers:
       tailwindcss:
         specifier: ^4.3.3
         version: 4.3.3
-    devDependencies:
-      prettier:
-        specifier: ^3.9.5
-        version: 3.9.5
 
 packages:
 
@@ -558,11 +554,6 @@ packages:
       preact-render-to-string:
         optional: true
 
-  prettier@3.9.5:
-    resolution: {integrity: sha512-/FVl766LpUfB5vXgCYOYa0MeV/441Ia99AeICQIQFTY/Nw0roZwULcXpku5i1/m5kt/baz+s4Zogspd839HSMg==}
-    engines: {node: '>=14'}
-    hasBin: true
-
   source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
@@ -841,8 +832,6 @@ snapshots:
       util-deprecate: 1.0.2
 
   preact@10.29.7: {}
-
-  prettier@3.9.5: {}
 
   source-map-js@1.2.1: {}
 
