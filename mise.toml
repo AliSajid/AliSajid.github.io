@@ -1,24 +1,22 @@
 [tools]
 "npm:hugoblox" = "0.12.8"
-"npm:renovate" = { version = "44.204.0", trust_policy_excludes = [
-    "@yarnpkg/libzip@3.2.2",
-] }
+"npm:renovate" = { version = "45.22.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
 "pipx:reuse" = "6.3.0"
 "pipx:texthooks" = "1.0.0"
 cocogitto = "7.0.0"
-cspell = "10.4.0"
+cspell = "10.7.0"
 gitleaks = "8.30.1"
-go = "1.27.3"
-hk = "2.11.0"
+go = "1.27.5"
+hk = "2.16.0"
 hugo-extended = "v0.159.2"
 lychee = "0.24.2"
-node = "24.16.0"
-pnpm = "11.15.0"
-shellcheck = "0.11.0"
+node = "26.15.0"
+pnpm = "12.28.0"
+shellcheck = "0.12.0"
 taplo = "0.10.0"
-vale = "3.26.0"
+vale = "3.30.0"
 yamllint = "1.38.0"
-zizmor = "1.31.1"
+zizmor = "1.33.1"
 jactionlint = "2.7.1"
 
 
