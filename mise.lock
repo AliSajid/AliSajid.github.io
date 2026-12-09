@@ -307,6 +307,10 @@ url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 version = "0.12.8"
 backend = "npm:hugoblox"
 
+[[tools."npm:pagefind"]]
+version = "1.6.0"
+backend = "npm:pagefind"
+
 [[tools."npm:renovate"]]
 version = "45.22.0"
 backend = "npm:renovate"
