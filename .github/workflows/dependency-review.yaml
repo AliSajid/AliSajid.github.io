@@ -41,6 +41,25 @@ jobs:
       - name: Dependency Review
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
-          # Advisories accepted after review.
-          # TODO: note why each is acceptable and when to revisit it.
+          # Accepted after review (2026-12-09). Both are build-time only:
+          # nothing ships to the site or sees visitor input.
+          #
+          # GHSA-68fv-2mgg-jv7q  source-map-js < 1.2.2, high (event-loop DoS)
+          #   Path: @tailwindcss/cli > @tailwindcss/node > source-map-js
+          #   Exploit needs an attacker-supplied indexed source map with a huge
+          #   section offset. The only input here is CSS we author, compiled by
+          #   Tailwind in CI and local dev; no untrusted source map is parsed.
+          #   Worst case is a hung build, capped by the job timeout.
+          #
+          # GHSA-rj75-hqrm-r3gf  postcss-selector-parser < 6.1.5, moderate (CPU)
+          #   Path: @tailwindcss/typography > postcss-selector-parser
+          #   Parse time is quadratic on pathological flat selectors. The
+          #   advisory itself says ordinary build-time use on trusted sources
+          #   is not affected; our selectors come from our own CSS, templates
+          #   and content, never from users.
+          #
+          # Revisit: drop an entry once Tailwind / typography resolve the
+          # patched version (source-map-js >= 1.2.2, postcss-selector-parser
+          # >= 6.1.5), or force it with a pnpm override. Check on the next
+          # Renovate bump of either package.
           allow-ghsas: "GHSA-68fv-2mgg-jv7q,GHSA-rj75-hqrm-r3gf"
