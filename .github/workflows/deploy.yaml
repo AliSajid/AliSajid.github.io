@@ -68,6 +68,7 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Install mise-en-place
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0

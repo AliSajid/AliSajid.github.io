@@ -23,7 +23,7 @@
         "url": "https://github.com/AliSajid/AliSajid.github.io/issues"
     },
     "author": {
-        "name": "Ali Imami",
+        "name": "Ali Sajid Imami",
         "url": "https://www.aliimami.com"
     },
     "license": "MIT",
@@ -42,9 +42,5 @@
     "config": {
         "hugoVersion": ">=0.159.2",
         "environment": "development"
-    },
-    "browserslist": [
-        "> 0.1%",
-        "defaults"
-    ]
+    }
 }

@@ -13,7 +13,8 @@
 # ─── Tools ────────────────────────────────────────────────────────────────────
 [tools]
 # Build: everything needed to produce the site.
-#   hugo-extended  the extended edition is required for Sass/Tailwind processing
+#   hugo-extended  extended edition (Sass/Tailwind); keep in sync with
+#                  hugo_version in hugoblox.yaml
 #   go             Hugo Modules (HugoBlox) are fetched with the go toolchain
 #   pnpm           keep in sync with "packageManager" in package.json
 #   pagefind       static search index, see the `index` task
@@ -87,8 +88,8 @@ description = "Delete generated output: public/, resources/ and the Hugo build l
 run = "rm -rf public resources .hugo_build.lock"
 
 [tasks.build]
-description = "Production Hugo build into public/ (minified, git-based last-modified dates)"
-run = "hugo --minify --gc --enableGitInfo"
+description = "Production Hugo build into public/ (minified; git info is enabled in hugo.yaml)"
+run = "hugo --minify --gc"
 
 [tasks.index]
 description = "Build the Pagefind search index inside public/ (run after `build`)"

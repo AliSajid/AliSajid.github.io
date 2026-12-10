@@ -8,7 +8,7 @@
 title: "Ali Imami's Corner"
 # Canonical site URL. Must match the GitHub Pages custom domain (apex vs www):
 # canonical links, the sitemap and the RSS feed are all built from it.
-baseURL: "https://aliimami.com/"
+baseURL: "https://www.aliimami.com/"
 
 # A `date` without a time means midnight in this zone. Posts with a future date
 # stay hidden until the first nightly deploy after it (see deploy.yml).
