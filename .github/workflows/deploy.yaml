@@ -1,0 +1,112 @@
+# Builds the site and deploys it to GitHub Pages (https://www.aliimami.com).
+#
+#   pull_request       build only: proves the PR still builds, deploys nothing
+#   push to main       build + deploy
+#   schedule           nightly build + deploy. Hugo hides pages whose `date` is
+#                      in the future, so a post written with `draft: false` and
+#                      a future date goes live on the first nightly run after
+#                      that date. No commits or flags to flip.
+#   workflow_dispatch  manual build + deploy
+#
+# This workflow is read-only on purpose: it never writes to the repo.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    # 05:00 UTC is just after midnight US Eastern (00:00 EST / 01:00 EDT).
+    # Adjust to land shortly after midnight in the site's `timeZone`.
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# One run per ref at a time; never cancel a deploy that is already in flight.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Website
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          disable-sudo: true
+          egress-policy: block
+          # Switch to `audit` temporarily when adding tools, then copy the
+          # endpoints from the run summary back here.
+          allowed-endpoints: >
+            api.github.com:443
+            api.os.dev:443
+            dl.google.com:443
+            github.com:443
+            images.unsplash.com:443
+            mise-versions.jdx.dev:80
+            mise.jdx.dev:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            proxy.golang.org:443
+            pypi.org:443
+            registry.npmjs.org:443
+            release-assets.githubusercontent.com:443
+            tuf-repo-cdn.sigstore.dev:443
+
+      # Checkout must come first: mise reads mise.toml from the working tree.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install mise-en-place
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          experimental: true
+          install: true
+
+      # clean -> hugo build -> pagefind index (see [tasks.package] in mise.toml)
+      - name: Build site and search index
+        run: mise run package
+
+      - name: Upload artifact
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./public
+
+  deploy:
+    name: Deploy Website
+    # Pull requests only build. Everything else on main deploys.
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write # publish to GitHub Pages
+      id-token: write # prove to Pages that this run is the deployer
+    steps:
+      # Audit only: this job runs a single Google-hosted action, so block-mode
+      # endpoints are worth setting once the run summary lists them.
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,20 +1,26 @@
-# Dependency Review Action
-#
-# This Action will scan dependency manifest files that change as part of a Pull Request,
-# surfacing known-vulnerable versions of the packages declared or updated in the PR.
-# Once installed, if the workflow run is marked as required,
-# PRs introducing known-vulnerable packages will be blocked from merging.
-#
-# Source repository: https://github.com/actions/dependency-review-action
-name: 'Dependency Review'
-on: [pull_request]
+# Blocks pull requests that introduce dependencies with known vulnerabilities
+# (npm via package.json/lockfile, Go via go.mod). Mark this check as required
+# in branch protection for it to actually block merges.
+# https://github.com/actions/dependency-review-action
+name: Dependency Review
+
+on:
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   dependency-review:
-    runs-on: ubuntu-latest
+    name: Dependency Review
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -22,12 +28,38 @@ jobs:
           disable-sudo: true
           egress-policy: block
           allowed-endpoints: >
+            api.deps.dev:443
             api.github.com:443
             api.securityscorecards.dev:443
             github.com:443
 
       - name: Checkout Repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Dependency Review
-        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          # Accepted after review (2026-12-09). Both are build-time only:
+          # nothing ships to the site or sees visitor input.
+          #
+          # GHSA-68fv-2mgg-jv7q  source-map-js < 1.2.2, high (event-loop DoS)
+          #   Path: @tailwindcss/cli > @tailwindcss/node > source-map-js
+          #   Exploit needs an attacker-supplied indexed source map with a huge
+          #   section offset. The only input here is CSS we author, compiled by
+          #   Tailwind in CI and local dev; no untrusted source map is parsed.
+          #   Worst case is a hung build, capped by the job timeout.
+          #
+          # GHSA-rj75-hqrm-r3gf  postcss-selector-parser < 6.1.5, moderate (CPU)
+          #   Path: @tailwindcss/typography > postcss-selector-parser
+          #   Parse time is quadratic on pathological flat selectors. The
+          #   advisory itself says ordinary build-time use on trusted sources
+          #   is not affected; our selectors come from our own CSS, templates
+          #   and content, never from users.
+          #
+          # Revisit: drop an entry once Tailwind / typography resolve the
+          # patched version (source-map-js >= 1.2.2, postcss-selector-parser
+          # >= 6.1.5), or force it with a pnpm override. Check on the next
+          # Renovate bump of either package.
+          allow-ghsas: "GHSA-68fv-2mgg-jv7q,GHSA-rj75-hqrm-r3gf"

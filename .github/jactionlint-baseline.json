@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "file": ".github/workflows/deploy_site.yaml",
+      "rule": "secrets-outside-env",
+      "fingerprint": "1d209609de79623a",
+      "context": "12fd27691937a8fe",
+      "occurrence": 0,
+      "message": "secret \"GPG_PRIVATE_KEY\" is used by a job which has no \"environment:\", so it is a repository or organization secret exposed to every job. move it to an environment with protection rules and set \"environment:\" at the job"
+    },
+    {
+      "file": ".github/workflows/deploy_site.yaml",
+      "rule": "secrets-outside-env",
+      "fingerprint": "bd47aabbd3ed6a1b",
+      "context": "719ccdb28ed73c7b",
+      "occurrence": 0,
+      "message": "secret \"GPG_KEY_PASSPHRASE\" is used by a job which has no \"environment:\", so it is a repository or organization secret exposed to every job. move it to an environment with protection rules and set \"environment:\" at the job"
+    },
+    {
+      "file": ".github/workflows/deploy_site.yaml",
+      "rule": "secrets-outside-env",
+      "fingerprint": "3948c17e6680a593",
+      "context": "ee6bfb3435744508",
+      "occurrence": 0,
+      "message": "secret \"GPG_SUBKEY_FINGERPRINT\" is used by a job which has no \"environment:\", so it is a repository or organization secret exposed to every job. move it to an environment with protection rules and set \"environment:\" at the job"
+    }
+  ]
+}
