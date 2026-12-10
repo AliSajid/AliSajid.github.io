@@ -19,9 +19,11 @@ hugoblox:
     # Schema.org type for structured data
     type: person # person | organization | local_business
     # Short tagline displayed on your site
+    # TODO: add a one-line tagline, or leave empty to show none
     tagline: ""
-    # Site meta description for search engines and social sharing
-    description: ""
+    # Site meta description for search engines and social sharing.
+    # Draft: edit to match how you describe your work.
+    description: "Academic website and CV of Dr. Ali S. Imami: research, publications, talks and projects in bioinformatics."
     # Social accounts (used for meta tags like Twitter Cards)
     social:
       twitter: "doctor_no" # Twitter/X handle for Twitter Cards (without @)
@@ -86,7 +88,7 @@ hugoblox:
     sticky: true
     # Menu alignment
     align: center # left | center | right
-    # Feature toggles
+    # Feature toggles. Search needs the Pagefind index (`mise run index`).
     search: true
     theme_toggle: true
     theme_picker: false
@@ -115,10 +117,13 @@ hugoblox:
   copyright:
     # Copyright notice - supports {year}, {name}, {license} placeholders
     notice: "© {year} {name}. This work is licensed under {license}"
+    # CC BY-NC-ND. share_alike only applies when derivatives are allowed, so it
+    # is off here. For BY-NC-SA instead, set allow_derivatives and share_alike
+    # to true.
     license:
       type: cc # cc | custom
       allow_derivatives: false
-      share_alike: true
+      share_alike: false
       allow_commercial: false
 
   # ────────────────────────────────────────────────────────────────────────────
@@ -127,7 +132,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   seo:
     # Browser tab title override (defaults to identity.name if not set)
-    title: "Website for Dr. Ali Imami"
+    title: "Dr. Ali Imami | Academic CV and Research"
     # For local_business identity type only
     location:
       address:
@@ -140,12 +145,12 @@ hugoblox:
         latitude: null
         longitude: null
       phone: ""
-    # AI/LLM crawler guidance (llms.txt)
+    # AI/LLM crawler guidance, published as /llms.txt
     ai:
       allow:
         - /
       disallow: []
-      note: "Guidance for AI crawlers - customize to match your public content."
+      note: "Public academic content (publications, talks, projects, CV). Please cite the source page when using it."
       contact: ""
 
   # ────────────────────────────────────────────────────────────────────────────
@@ -168,7 +173,7 @@ hugoblox:
 
   # ────────────────────────────────────────────────────────────────────────────
   # SEARCH
-  # Site search
+  # Site search (Pagefind; the index is built by `mise run index`)
   # ────────────────────────────────────────────────────────────────────────────
   search:
     enable: true
@@ -179,28 +184,26 @@ hugoblox:
 
   # ────────────────────────────────────────────────────────────────────────────
   # COMMENTS
-  # User comments system
+  # User comments system (disabled)
   # ────────────────────────────────────────────────────────────────────────────
   comments:
     enable: false
-    provider: "disqus" # giscus | disqus
+    provider: "giscus" # giscus | disqus
     giscus:
       repo: ""
       repo_id: ""
       category: ""
       category_id: ""
-    disqus:
-      shortname: "aliimami"
 
   # ────────────────────────────────────────────────────────────────────────────
   # ANALYTICS
-  # Traffic and behavior analytics
+  # Traffic and behavior analytics (none configured)
   # ────────────────────────────────────────────────────────────────────────────
   analytics:
     google:
       measurement_id: "" # Google Analytics 4: G-XXXXXXXXXX
     google_tag_manager:
-      container_id: "" # GTM-XXXXXXX
+      container_id: "GTM-TXZGZKZW" # GTM-XXXXXXX
     plausible:
       domain: ""
     fathom:
@@ -245,7 +248,10 @@ hugoblox:
 
   # ────────────────────────────────────────────────────────────────────────────
   # SECURITY
-  # Security headers and policies (requires Netlify integration)
+  # Inert on GitHub Pages: these values only become a `_headers` file via the
+  # Netlify module, which is no longer imported. GitHub Pages cannot set
+  # response headers. Safe to delete once a build confirms no template needs
+  # the keys.
   # ────────────────────────────────────────────────────────────────────────────
   security:
     csp:
@@ -275,15 +281,13 @@ hugoblox:
 
   # ────────────────────────────────────────────────────────────────────────────
   # PREMIUM
-  # Premium features and creator program (affiliates)
+  # Attribution and the creator affiliate program
   # ────────────────────────────────────────────────────────────────────────────
   pro:
-    # Hide "Powered by HugoBlox" attribution
-    # Requires: HugoBlox Premium to support HugoBlox via alternative means
-    # Note: Even with Premium, you can keep this false to support open source!
-    # Get Premium: https://hugoblox.com/premium
+    # Hide "Powered by HugoBlox" attribution. Requires HugoBlox Premium
+    # (https://hugoblox.com/premium); even with Premium you can keep this
+    # false to support open source.
     hide_attribution: false
 
-    # Affiliate referral code for rewards program
-    # Join affiliate program: https://hugoblox.com/affiliates
+    # Affiliate referral code (https://hugoblox.com/affiliates)
     affiliate_code: ""

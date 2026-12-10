@@ -1,6 +1,8 @@
 # Navigation Links
-#   To link a homepage widget, specify the URL as a hash `#` followed by the filename of the
-#     desired widget in your `content/home/` folder.
+#   To link a homepage widget, specify the URL as a hash `#` followed by the
+#     filename of the desired widget in your `content/home/` folder.
+#   Prefer `pageRef` for real pages: a renamed or deleted page then fails the
+#     build instead of leaving a dead link. Hash links must use `url`.
 #   The weight parameter defines the order that the links will appear in.
 
 main:
@@ -17,8 +19,8 @@ main:
     url: /#blog
     weight: 13
   - name: Experience
-    url: experience/
+    pageRef: /experience
     weight: 20
   - name: Projects
-    url: projects/
+    pageRef: /projects
     weight: 30

@@ -5,25 +5,27 @@
 ############################
 
 imports:
-  - path: github.com/HugoBlox/kit/modules/integrations/netlify
   - path: github.com/HugoBlox/kit/modules/blox
+  # Slides for talks. Remove together with the `cascade` block in hugo.yaml if
+  # the site has no content/slides.
   - path: github.com/HugoBlox/kit/modules/slides
 
-# Install any Hugo Blox within the `hugo-blox/blox/` folder
+# Install any Hugo Blox within the `hugo-blox/blox/` folder.
+# Defining mounts replaces Hugo's defaults for these targets, so `layouts` and
+# `assets` are re-added at the end.
 mounts:
   - source: hugo-blox/blox/community
     target: layouts/_partials/blox/community/
     files:
-      - '**.html'
+      - "**.html"
   - source: hugo-blox/blox/all-access
     target: layouts/_partials/blox/
     files:
-      - '**.html'
+      - "**.html"
   - source: hugo-blox/blox
     target: assets/dist/community/blox/
     files:
-      - '**.css'
+      - "**.css"
   - source: layouts
     target: layouts
   - source: assets
-    target: assets

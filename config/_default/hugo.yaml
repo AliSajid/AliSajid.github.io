@@ -1,26 +1,32 @@
-# Configuration of Hugo
+# Hugo site configuration for Ali Imami's academic site.
 # Guide: https://docs.hugoblox.com/tutorial/
 # Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
-# Website name (set in params.yaml under hugoblox.branding.name)
+# Site title: used for the browser-title fallback and feeds. The name shown in
+# the navbar and footer is hugoblox.identity.name in params.yaml.
 title: "Ali Imami's Corner"
-# Website URL
+# Canonical site URL. Must match the GitHub Pages custom domain (apex vs www):
+# canonical links, the sitemap and the RSS feed are all built from it.
 baseURL: "https://aliimami.com/"
+
+# A `date` without a time means midnight in this zone. Posts with a future date
+# stay hidden until the first nightly deploy after it (see deploy.yml).
+timeZone: "America/New_York"
 
 ############################
 ## LANGUAGE
 ############################
 
 defaultContentLanguage: en
-hasCJKLanguage: false
-defaultContentLanguageInSubdir: false
 removePathAccents: true
 
 ############################
 ## PAGE OPTIONS
 ############################
 
+# Slides render with the extra `present` output. Only needed while the slides
+# module is imported (see module.yaml).
 cascade:
   - target:
       path: /slides/**
@@ -32,33 +38,39 @@ cascade:
 ############################
 
 build:
+  # Writes hugo_stats.json, which the CSS build typically reads to find the
+  # class names in use. Keep unless you know it is unused.
   writeStats: true
+# Last-modified dates come from git history, so CI must check out full history
+# (fetch-depth: 0 in deploy.yml).
 enableGitInfo: true
 summaryLength: 30
-pagination:
-  pagerSize: 10
 enableEmoji: true
 enableRobotsTXT: true
 footnotereturnlinkcontents: <sup>^</sup>
+# Files Hugo should never treat as content.
 ignoreFiles: [".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$"]
+# Aliases write redirect stubs for renamed pages. GitHub Pages cannot redirect
+# on the server, so set this to false if you ever move a URL.
 disableAliases: true
 outputs:
-  home: [HTML, RSS, headers, backlinks]
+  home: [HTML, RSS, backlinks]
   section: [HTML, RSS]
 imaging:
   resampleFilter: Lanczos
   quality: 90
-  anchor: Smart
   hint: picture
-timeout: "600000s"
+# Per-operation limit (image processing, remote fetches). Fail fast rather than
+# hang until the CI job timeout.
+timeout: "120s"
 taxonomies:
   author: authors
   tag: tags
   publication_type: publication_types
+# `_merge: deep` lets values from imported modules merge with these sections
+# instead of being replaced.
 markup:
   _merge: deep
-  highlight:
-    lineNos: false
 security:
   _merge: deep
 sitemap:

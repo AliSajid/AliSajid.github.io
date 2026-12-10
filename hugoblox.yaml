@@ -1,8 +1,13 @@
+# HugoBlox project metadata. Read by the HugoBlox CLI (scaffolding, upgrades,
+# generated CI), not by Hugo itself.
 build:
-  hugo_version: '0.159.2'
+  # Keep in sync with hugo-extended in mise.toml; that pin is what CI and local
+  # builds actually use.
+  hugo_version: "0.159.2"
 deploy:
-  # Deployment target: github-pages, netlify, vercel, cloudflare, or none
-  host: 'github-pages'
+  # Deployment target: github-pages, netlify, vercel, cloudflare, or none.
+  # The CLI can generate CI from this value. The workflows in this repo are
+  # maintained by hand, so review `git diff .github/` after any CLI upgrade.
+  host: "none"
 template:
   id: "academic-cv"
-  name: "Academic CV"
